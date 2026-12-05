@@ -41,4 +41,20 @@ public class AgenceController {
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
+
+
+    @GetMapping("/recherche/ville")
+    public List<Agence> parVille(@RequestParam String ville) {
+        return agenceService.parVille(ville);
+    }
+
+    @GetMapping("/recherche/nom-fin")
+    public List<Agence> nomSeTerminePar(@RequestParam String fin) {
+        return agenceService.nomSeTerminePar(fin);
+    }
+
+    @GetMapping("/jpql/count-vehicules")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
 }

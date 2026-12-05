@@ -47,10 +47,10 @@ public class Vehicule {
             joinColumns = @JoinColumn(name = "id_vehicule"),
             inverseJoinColumns = @JoinColumn(name = "id_equipement"))
     List<Equipement> equipements;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.ALL)
     List<Maintenance> maintenances;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "vehicule")
     List<Reservation> reservations;
 }
