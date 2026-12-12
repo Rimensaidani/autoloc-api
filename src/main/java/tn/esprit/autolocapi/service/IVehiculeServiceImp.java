@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autolocapi.domain.CategorieVehicule;
@@ -11,12 +12,14 @@ import tn.esprit.autolocapi.repository.EquipementRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Service
 @AllArgsConstructor
-
-public class IVehiculeServiceImp implements IVehiculeService{
+public class IVehiculeServiceImp implements IVehiculeService {
     /* @autowired*/
 
     private final VehiculeRepository vehiculeRepository;
@@ -121,5 +124,22 @@ public class IVehiculeServiceImp implements IVehiculeService{
     @Override
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
         return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        log.info("[Actualisation] Nombre total de véhicules : {}", vehicules.size());
+        log.info("[Actualisation] Date et heure : {}", LocalDateTime.now());
+    }
+
+    @Scheduled(cron = "0 0 9 * * MON")
+    public void genererRapportVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        int total = vehicules.size();
+        log.info("===== RAPPORT HEBDOMADAIRE DES VÉHICULES =====");
+        log.info("Nombre total de véhicules : {}", total);
+        log.info("Date de génération : {}", LocalDateTime.now());
+        log.info("==============================================");
     }
 }

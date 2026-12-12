@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Reservation;
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 import tn.esprit.autolocapi.service.IReservationService;
 
 import java.time.LocalDate;
@@ -11,7 +12,7 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/reservations")
+@RequestMapping("/api/reservations")
 public class ReservationController {
     private final IReservationService reservationService;
 
@@ -61,5 +62,15 @@ public class ReservationController {
     @GetMapping("/jpql/count-par-client")
     public List<Object[]> countReservationsByClient() {
         return reservationService.countReservationsByClient();
+    }
+
+    @GetMapping
+    public List<ReservationResponseDto> getAllReservationsDto() {
+        return reservationService.getAllReservationsDto();
+    }
+
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDto> getReservationsDtoByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsDtoByClient(idClient);
     }
 }

@@ -2,6 +2,7 @@ package tn.esprit.autolocapi.service;
 
 import tn.esprit.autolocapi.domain.Reservation;
 import tn.esprit.autolocapi.domain.Vehicule;
+import tn.esprit.autolocapi.dto.ReservationResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,4 +20,7 @@ public interface IReservationService {
 
     List<Reservation> getReservationsByClient(Long idClient);
     List<Object[]> countReservationsByClient();
+
+    List<ReservationResponseDto> getAllReservationsDto();
+    List<ReservationResponseDto> getReservationsDtoByClient(Long idClient);
 }
